@@ -231,28 +231,28 @@ function M.setup()
         yank.text = text
     end, { desc = "Emacs: yank pop" })
 
-    -- <C-t>: transpose the characters around the cursor.
-    map("c", "<C-t>", function()
-        if is_search() or in_completion() then
-            native("<C-t>")
-            return
-        end
-
-        local cs, i = context()
-        if #cs < 2 or i == 1 then
-            return
-        end
-
-        if i > #cs then
-            -- At end of line: swap the last two characters, stay at the end.
-            local a, b = cs[#cs - 1], cs[#cs]
-            feed(repeat_key(K_BS, 2) .. insert_keys(b .. a))
-        else
-            -- Swap the character before the cursor with the one under it.
-            local a, b = cs[i - 1], cs[i]
-            feed(K_RIGHT .. repeat_key(K_BS, 2) .. insert_keys(b .. a))
-        end
-    end, { desc = "Emacs: transpose chars" })
+    -- -- <C-t>: transpose the characters around the cursor.
+    -- map("c", "<C-t>", function()
+    --     if is_search() or in_completion() then
+    --         native("<C-t>")
+    --         return
+    --     end
+    --
+    --     local cs, i = context()
+    --     if #cs < 2 or i == 1 then
+    --         return
+    --     end
+    --
+    --     if i > #cs then
+    --         -- At end of line: swap the last two characters, stay at the end.
+    --         local a, b = cs[#cs - 1], cs[#cs]
+    --         feed(repeat_key(K_BS, 2) .. insert_keys(b .. a))
+    --     else
+    --         -- Swap the character before the cursor with the one under it.
+    --         local a, b = cs[i - 1], cs[i]
+    --         feed(K_RIGHT .. repeat_key(K_BS, 2) .. insert_keys(b .. a))
+    --     end
+    -- end, { desc = "Emacs: transpose chars" })
 
     map("c", "<C-g>", function()
         feed(vim.keycode(is_search() and "<C-g>" or "<C-c>"))

@@ -9,23 +9,14 @@ return {
         config = function(_, opts)
             require("cutlass").setup(opts)
 
-            -- Snippet placeholders (blink.cmp + LuaSnip) leave the cursor in
-            -- Select mode. Native selection replacement defers to Insert mode
-            -- mappings, but cutlass maps every printable Select-mode key to a
-            -- single black-hole replacement, so quotes would never pair.
+            -- cutlass maps every printable Select-mode key to a single
+            -- black-hole replacement, so quotes would never pair there.
             -- Replace the selection into "_ and insert the pair, cursor inside.
             for _, pair in ipairs({ '""', "''", "``" }) do
                 vim.keymap.set("s", pair:sub(1, 1), '<C-o>"_c' .. pair .. "<Left>", {
                     desc = "Pair " .. pair .. " in Select mode",
                 })
             end
-        end,
-    },
-    {
-        "L3MON4D3/LuaSnip",
-        keys = function()
-            -- Disable default tab keybinding in LuaSnip
-            return {}
         end,
     },
     {

@@ -21,6 +21,10 @@ opt.relativenumber = true
 opt.cursorline = true
 opt.signcolumn = "yes"
 opt.wrap = true
+opt.tabstop = 2
+opt.shiftwidth = 2
+opt.softtabstop = 2
+opt.expandtab = true
 vim.opt.linebreak = true
 
 opt.scrolloff = 16
@@ -67,3 +71,9 @@ pcall(function()
 end)
 
 vim.o.winbar = ""
+
+vim.filetype.add({
+    extension = {
+        h = "c",
+    },
+})

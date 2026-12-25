@@ -3,7 +3,6 @@ local source_icons = {
     buffer = "",
     cmdline = "",
     copilot = "",
-    lazydev = "",
     lsp = "",
     path = "",
     snippets = "",
@@ -14,7 +13,6 @@ local source_names = {
     buffer = "Buf",
     cmdline = "Cmd",
     copilot = "Copilot",
-    lazydev = "Lua",
     lsp = "LSP",
     path = "Path",
     snippets = "Snip",
@@ -116,22 +114,6 @@ return {
             {
                 "fang2hou/blink-copilot",
             },
-            {
-                "L3MON4D3/LuaSnip",
-                version = "2.*",
-                config = function()
-                    require("luasnip.loaders.from_vscode").lazy_load()
-                    require("luasnip.loaders.from_vscode").lazy_load({
-                        paths = { vim.fn.stdpath("config") .. "/snippets" },
-                    })
-                end,
-            },
-            "rafamadriz/friendly-snippets",
-            {
-                "folke/lazydev.nvim",
-                ft = "lua",
-                opts = {},
-            },
         },
         opts = {
             enabled = function()
@@ -150,15 +132,13 @@ return {
                 ["<C-n>"] = false,
                 ["<C-p>"] = false,
                 ["<C-y>"] = false,
-                ["<M-k>"] = { "show_signature", "hide_signature" },
-                ["<M-n>"] = { "scroll_documentation_down", "fallback" },
-                ["<M-p>"] = { "scroll_documentation_up", "fallback" },
                 -- Terminals encode Ctrl-/ as the Ctrl-_ byte.
-                ["<C-/>"] = { "show", "fallback" },
-                ["<C-_>"] = { "show", "fallback" },
                 ["<CR>"] = { "accept", "fallback" },
                 ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
                 ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+
+                -- toggle
+                ["<C-q>"] = { "hide", "show", "fallback" },
             },
             appearance = {
                 nerd_font_variant = "mono",
@@ -234,7 +214,7 @@ return {
                         return { "buffer" }
                     end
 
-                    return { "lsp", "path", "snippets", "buffer", "lazydev", "copilot" }
+                    return { "lsp", "path", "snippets", "buffer", "copilot" }
                 end,
                 providers = {
                     buffer = {
@@ -251,13 +231,20 @@ return {
                         async = true,
                         score_offset = 100,
                     },
-                    lazydev = {
-                        module = "lazydev.integrations.blink",
-                        name = "Lua",
-                        score_offset = 100,
-                    },
                     lsp = {
                         name = "LSP",
+                        transform_items = function(_, items)
+                            local Snippet = vim.lsp.protocol.CompletionItemKind.Snippet
+                            return vim.tbl_filter(function(item)
+                                if item.kind ~= Snippet then
+                                    return true
+                                end
+
+                                -- Drop snippets coming from clangd; keep snippets from other LSPs
+                                local client = item.client_id and vim.lsp.get_client_by_id(item.client_id)
+                                return not (client and client.name == "clangd")
+                            end, items)
+                        end,
                         override = {
                             get_trigger_characters = function(self)
                                 local trigger_characters = self:get_trigger_characters()
@@ -275,9 +262,6 @@ return {
                         name = "Snip",
                     },
                 },
-            },
-            snippets = {
-                preset = "luasnip",
             },
             fuzzy = {
                 implementation = "prefer_rust_with_warning",

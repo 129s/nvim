@@ -17,9 +17,10 @@ return {
             "m00qek/baleia.nvim", -- optional
 
             -- Only one of these is needed.
-            -- "nvim-telescope/telescope.nvim", -- optional
+            "nvim-telescope/telescope.nvim", -- optional
+            "nvim-lua/plenary.nvim",
             -- "ibhagwan/fzf-lua", -- optional
-            "nvim-mini/mini.pick", -- optional
+            -- "nvim-mini/mini.pick", -- optional
             -- "folke/snacks.nvim", -- optional
         },
         cmd = "Neogit",

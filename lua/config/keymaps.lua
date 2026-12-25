@@ -149,3 +149,5 @@ vim.keymap.set("n", "<A-k>", treewalker_action("swap_up"), { silent = true })
 vim.keymap.set("n", "<A-j>", treewalker_action("swap_down"), { silent = true })
 vim.keymap.set("n", "<A-h>", treewalker_action("swap_left"), { silent = true })
 vim.keymap.set("n", "<A-l>", treewalker_action("swap_right"), { silent = true })
+
+vim.keymap.set("n", "<C-q>", vim.lsp.buf.hover, { desc = "view hover docs" })

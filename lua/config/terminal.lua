@@ -257,16 +257,16 @@ function M.setup()
         code_reference(vim.fn.mode())
     end, { desc = "Add selection to OMP" })
 
-    -- `<C-i>` and `<Tab>` are the same byte (0x09) under the legacy key
-    -- encoding. An explicit `<Tab>` mapping next to each `<C-i>` mapping makes
-    -- Neovim drop the alternate `<Tab>` form of the `<C-i>` mapping (see
+    -- `<C-y>` and `<Tab>` are the same byte (0x09) under the legacy key
+    -- encoding. An explicit `<Tab>` mapping next to each `<C-y>` mapping makes
+    -- Neovim drop the alternate `<Tab>` form of the `<C-y>` mapping (see
     -- "lhsrawalt" in |maparg()|), so the two keys stay distinct: Ctrl-I
     -- toggles the terminal, Tab keeps its native meaning.
     map("n", "<Tab>", "<Tab>", { desc = "Jump forward" })
     map("t", "<Tab>", "<Tab>", { desc = "Send Tab to terminal" })
 
     -- Exit terminal mode without closing the terminal.
-    map("t", "<C-i>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+    map("t", "<C-y>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
     local function find_terminal_buf()
         local fallback
@@ -337,11 +337,11 @@ function M.setup()
         end
     end
 
-    map("n", "<C-i>", focus_shell, { desc = "Toggle terminal" })
+    map("n", "<C-y>", focus_shell, { desc = "Toggle terminal" })
     -- Same toggle from the modes that matter in practice: normal, insert,
     -- visual/select, and terminal. Operator-pending is excluded: switching
     -- there would apply the pending operator to the shell buffer.
-    map({ "n", "i", "v", "t" }, "<C-Q>", toggle_shell, { desc = "Toggle shell" })
+    map({ "n", "i", "v", "t" }, "<C-T>", toggle_shell, { desc = "Toggle shell" })
 end
 
 return M

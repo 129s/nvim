@@ -1,5 +1,6 @@
 return {
     "kibi2/tirenvi.nvim",
+    enabled = false,
     dependencies = {
         { "kibi2/tir-csv", build = "pip install ." },
         { "kibi2/tir-gfm-lite", build = "pip install ." },
