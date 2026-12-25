@@ -1,11 +1,483 @@
 {
-  "Typedef Struct": {
-    "prefix": "tds",
+  "Header Guard": {
+    "prefix": "hig",
+    "description": "Header include guard",
     "body": [
-      "typedef struct {",
-      "\t$2",
-      "} $1;"
-    ],
-    "description": "Create a typedef struct"
+      "#ifndef $1",
+      "#define $1",
+      "$0",
+      "#endif // $1"
+    ]
+  },
+  "Pragma once": {
+    "prefix": "prag",
+    "description": "Header pragma once",
+    "body": ["#pragma once$0"]
+  },
+  "Define Macro": {
+    "prefix": "def",
+    "description": "Preprocessor define",
+    "body": ["#define ${1} ${2}$0"]
+  },
+  "Define Function Macro": {
+    "prefix": "deff",
+    "description": "Preprocessor function-like macro",
+    "body": ["#define ${1}(${2}) ${3}$0"]
+  },
+  "Undefine Macro": {
+    "prefix": "undef",
+    "body": ["#undef ${1}$0"]
+  },
+  "Error Directive": {
+    "prefix": "err",
+    "body": ["#error ${1}$0"]
+  },
+  "Preprocessor If": {
+    "prefix": "iff",
+    "body": ["#if ${1}", "\t$0", "#endif // ${1}"]
+  },
+  "Preprocessor Ifdef": {
+    "prefix": "ifdef",
+    "body": ["#ifdef ${1}", "\t$0", "#endif // ${1}"]
+  },
+  "Preprocessor Ifndef": {
+    "prefix": "ifndef",
+    "body": ["#ifndef ${1}", "\t$0", "#endif // ${1}"]
+  },
+  "Include": {
+    "prefix": "inc",
+    "description": "System header include",
+    "body": ["#include <${1:stdio.h}>$0"]
+  },
+  "Include file": {
+    "prefix": "incq",
+    "description": "Local header include",
+    "body": ["#include \"${1:header.h}\"$0"]
+  },
+  "Array Length": {
+    "prefix": "arrlen",
+    "description": "Static array element count",
+    "body": ["(sizeof(${1}) / sizeof((${1})[0]))$0"]
+  },
+  "Sizeof": {
+    "prefix": "sz",
+    "body": ["sizeof(${1})$0"]
+  },
+  "Assert": {
+    "prefix": "asr",
+    "body": ["assert(${1});$0"]
+  },
+  "Static Assert": {
+    "prefix": "sasr",
+    "body": ["_Static_assert(${1}, \"${2}\");$0"]
+  },
+  "If statement": {
+    "prefix": "if",
+    "body": ["if (${1}) {", "\t$0", "}"]
+  },
+  "If not": {
+    "prefix": "ifn",
+    "body": ["if (!(${1})) {", "\t$0", "}"]
+  },
+  "If not return": {
+    "prefix": "ifnr",
+    "body": ["if (!(${1})) {", "\treturn ${2:0};", "}", "$0"]
+  },
+  "If NULL": {
+    "prefix": "ifnu",
+    "body": ["if (${1} == NULL) {", "\t$0", "}"]
+  },
+  "If NULL return": {
+    "prefix": "ifnur",
+    "body": ["if (${1} == NULL) {", "\treturn ${2:0};", "}", "$0"]
+  },
+  "If positive": {
+    "prefix": "ifps",
+    "body": ["if (${1} > 0) {", "\t$0", "}"]
+  },
+  "If negative": {
+    "prefix": "ifng",
+    "body": ["if (${1} < 0) {", "\t$0", "}"]
+  },
+  "If zero": {
+    "prefix": "ifz",
+    "body": ["if (${1} == 0) {", "\t$0", "}"]
+  },
+  "If positive or zero": {
+    "prefix": "ifpsz",
+    "body": ["if (${1} >= 0) {", "\t$0", "}"]
+  },
+  "If negative or zero": {
+    "prefix": "ifngz",
+    "body": ["if (${1} <= 0) {", "\t$0", "}"]
+  },
+  "If equal": {
+    "prefix": "ifeq",
+    "body": ["if (${1} == ${2}) {", "\t$0", "}"]
+  },
+  "Else statement": {
+    "prefix": "else",
+    "body": ["else {", "\t$0", "}"]
+  },
+  "Else-If statement": {
+    "prefix": "eif",
+    "body": ["else if (${1}) {", "\t$0", "}"]
+  },
+  "If-Else statement": {
+    "prefix": "ife",
+    "body": ["if (${1}) {", "\t${2}", "} else {", "\t$0", "}"]
+  },
+  "Return statement": {
+    "prefix": "ret",
+    "body": ["return ${1};$0"]
+  },
+  "Typedef": {
+    "prefix": ["td"],
+    "body": ["typedef ${1};$0"]
+  },
+  "Typedef forward": {
+    "prefix": "tdf",
+    "body": ["typedef struct ${1:Name} ${1:Name};$0"]
+  },
+  "Typedef struct": {
+    "prefix": "tds",
+    "body": ["typedef struct {", "\t${2}", "} ${1};$0"]
+  },
+  "Typedef struct tagged": {
+    "prefix": "tdst",
+    "body": ["typedef struct ${1} {", "\t${2}", "} ${1};$0"]
+  },
+  "Typedef enum": {
+    "prefix": "tde",
+    "body": ["typedef enum {", "\t${2}", "} ${1};$0"]
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": ["struct ${1} {", "\t${2}", "};$0"]
+  },
+  "Union": {
+    "prefix": "un",
+    "body": ["union ${1} {", "\t${2}", "};$0"]
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["enum ${1} {", "\t${2}", "};$0"]
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": ["for (${1}; ${2}; ${3}) {", "\t$0", "}"]
+  },
+  "Forever loop": {
+    "prefix": "forr",
+    "body": ["for (;;) {", "\t$0", "}"]
+  },
+  "For loop pointer": {
+    "prefix": "forp",
+    "body": ["for (${1} *p = ${2}; p < ${2}+${3}; p++) {", "\t$0", "}"]
+  },
+  "For loop i": {
+    "prefix": "fori",
+    "body": ["for (int i = ${2:0}; i < ${1}; i++) {", "\t$0", "}"]
+  },
+  "For loop i, j": {
+    "prefix": "forij",
+    "body": ["for (int i = 0; i < ${1}; i++) {", "\tfor (int j = 0; j < ${2}; j++) {", "\t\t$0", "\t}", "}"]
+  },
+  "For loop i, j, k": {
+    "prefix": "forijk",
+    "body": ["for (int i = 0; i < ${1}; i++) {", "\tfor (int j = 0; j < ${2}; j++) {", "\t\tfor (int k = 0; k < ${3}; k++) {", "\t\t\t$0", "\t\t}", "\t}", "}"]
+  },
+  "While loop": {
+    "prefix": "whi",
+    "body": ["while (${1}) {", "\t$0", "}"]
+  },
+  "While not loop": {
+    "prefix": "whin",
+    "body": ["while (!(${1})) {", "\t$0", "}"]
+  },
+  "Do-While loop": {
+    "prefix": "do",
+    "body": ["do {", "\t$0", "} while (${1});"]
+  },
+  "Goto": {
+    "prefix": "goto",
+    "body": ["goto ${1};$0"]
+  },
+  "Label": {
+    "prefix": "label",
+    "body": ["${1}:$0"]
+  },
+  "Function Call": {
+    "prefix": "cl",
+    "body": ["${1}(${2});$0"]
+  },
+  "Function declaration": {
+    "prefix": "fnd",
+    "body": ["${2:void} ${1}(${3:void});$0"]
+  },
+  "Function definition": {
+    "prefix": "fn",
+    "body": ["${2:void} ${1}(${3:void}) {", "\t$0", "}"]
+  },
+  "Static Function declaration": {
+    "prefix": "sfnd",
+    "body": ["static ${2:void} ${1}(${3:void});$0"]
+  },
+  "Static Function definition": {
+    "prefix": "sfn",
+    "body": ["static ${2:void} ${1}(${3:void}) {", "\t$0", "}"]
+  },
+  "Function pointer": {
+    "prefix": "fptr",
+    "body": ["${2:void} (*${1})(${3:void});$0"]
+  },
+  "Const char pointer": {
+    "prefix": "str",
+    "body": ["const char *${1}$0"]
+  },
+  "Switch statement": {
+    "prefix": "switch",
+    "body": ["switch (${1}) {", "\tcase ${2}:", "\t\t$0", "\t\tbreak;", "\tdefault:", "\t\tbreak;", "}"]
+  },
+  "Switch case": {
+    "prefix": "case",
+    "body": ["case ${1}:", "\t$0", "\tbreak;"]
+  },
+  "Format int": {
+    "prefix": "fmtd",
+    "body": ["\"%d\", ${1}$0"]
+  },
+  "Format two ints": {
+    "prefix": "fmtdd",
+    "body": ["\"%d %d\", ${1}, ${2}$0"]
+  },
+  "Format three ints": {
+    "prefix": "fmtddd",
+    "body": ["\"%d %d %d\", ${1}, ${2}, ${3}$0"]
+  },
+  "Format float": {
+    "prefix": "fmtf",
+    "body": ["\"%.2f\", ${1}$0"]
+  },
+  "Format two floats": {
+    "prefix": "fmtff",
+    "body": ["\"%.2f %.2f\", ${1}, ${2}$0"]
+  },
+  "Format three floats": {
+    "prefix": "fmtfff",
+    "body": ["\"%.2f %.2f %.2f\", ${1}, ${2}, ${3}$0"]
+  },
+  "Format string": {
+    "prefix": "fmts",
+    "body": ["\"%s\", ${1}$0"]
+  },
+  "Format size_t": {
+    "prefix": "fmtzu",
+    "body": ["\"%zu\", ${1}$0"]
+  },
+  "Format two size_t": {
+    "prefix": "fmtzuu",
+    "body": ["\"%zu %zu\", ${1}, ${2}$0"]
+  },
+  "Format ssize_t": {
+    "prefix": "fmtzd",
+    "description": "Signed size_t (ssize_t / ptrdiff_t)",
+    "body": ["\"%zd\", ${1}$0"]
+  },
+  "Format ptrdiff_t": {
+    "prefix": "fmttd",
+    "description": "ptrdiff_t (signed difference of pointers)",
+    "body": ["\"%td\", ${1}$0"]
+  },
+  "Format size_t hex": {
+    "prefix": "fmtzx",
+    "body": ["\"%zx\", ${1}$0"]
+  },
+  "Format pointer": {
+    "prefix": "fmtp",
+    "body": ["\"%p\", (void *)${1}$0"]
+  },
+  "Printf line": {
+    "prefix": "prln",
+    "body": ["printf(\"${1}\\n\");$0"]
+  },
+  "Half": {
+    "prefix": "half",
+    "body": ["(${1}) / 2$0"]
+  },
+  "Double": {
+    "prefix": "doub",
+    "body": ["(${1}) * 2$0"]
+  },
+  "Logical AND": {
+    "prefix": "and",
+    "body": ["&& $0"]
+  },
+  "Logical OR": {
+    "prefix": "or",
+    "body": ["|| $0"]
+  },
+  "Is zero": {
+    "prefix": "isz",
+    "body": ["== 0$0"]
+  },
+  "Is null": {
+    "prefix": "isnu",
+    "body": ["== NULL$0"]
+  },
+  "Is true": {
+    "prefix": "ist",
+    "body": ["== true$0"]
+  },
+  "Is false": {
+    "prefix": "isf",
+    "body": ["== false$0"]
+  },
+  "Positive": {
+    "prefix": "pos",
+    "body": ["> 0$0"]
+  },
+  "Negative": {
+    "prefix": "neg",
+    "body": ["< 0$0"]
+  },
+  "Positive or zero": {
+    "prefix": "posz",
+    "body": [">= 0$0"]
+  },
+  "Negative or zero": {
+    "prefix": "negz",
+    "body": ["<= 0$0"]
+  },
+  "Assign": {
+    "prefix": "as",
+    "body": ["= ${1};$0"]
+  },
+  "Assign Struct": {
+    "prefix": "ass",
+    "body": ["= {${1}};$0"]
+  },
+  "Assign variable zero": {
+    "prefix": "asz",
+    "body": ["= 0;$0"]
+  },
+  "Assign struct zero": {
+    "prefix": "assz",
+    "body": ["= {0};$0"]
+  },
+  "Assign Vector2": {
+    "prefix": "asvec",
+    "description": "Assign 2D values with semicolon",
+    "body": ["= {${1}, ${2}};$0"]
+  },
+  "Assign Vector2 Zero": {
+    "prefix": "asvecz",
+    "description": "Assign zero 2D values with semicolon",
+    "body": ["= {0, 0};$0"]
+  },
+  "Assign Rectangle": {
+    "prefix": "asrec",
+    "description": "Assign 4D/Rectangle values with semicolon",
+    "body": ["= {${1}, ${2}, ${3}, ${4}};$0"]
+  },
+  "Assign Rectangle Zero": {
+    "prefix": "asrecz",
+    "description": "Assign zero 4D/Rectangle values with semicolon",
+    "body": ["= {0, 0, 0, 0};$0"]
+  },
+  "Vector2": {
+    "prefix": "vec",
+    "description": "2D literal",
+    "body": ["{${1}, ${2}}$0"]
+  },
+  "Vector2 zero": {
+    "prefix": "vecz",
+    "description": "Zero 2D literal",
+    "body": ["{0, 0}$0"]
+  },
+  "Rectangle": {
+    "prefix": "rec",
+    "description": "4D/Rectangle literal",
+    "body": ["{${1}, ${2}, ${3}, ${4}}$0"]
+  },
+  "Rectangle zero": {
+    "prefix": "recz",
+    "description": "Zero 4D/Rectangle literal",
+    "body": ["{0, 0, 0, 0}$0"]
+  },
+  "Modulo is zero": {
+    "prefix": "modz",
+    "body": ["% ${1} == 0$0"]
+  },
+  "Comment Block": {
+    "prefix": "cb",
+    "body": ["/* ${1} */$0"]
+  },
+  "Comment Title Line": {
+    "prefix": "ctl",
+    "body": [
+      "/*--------------------------------------------------------------------------",
+      " * > $0",
+      " *--------------------------------------------------------------------------*/"
+    ]
+  },
+  "Comment Title Module": {
+    "prefix": "ctm",
+    "body": [
+      "/*--------------------------------------------------------------------------",
+      " * > ${1}",
+      " *--------------------------------------------------------------------------",
+      " * $0",
+      " *--------------------------------------------------------------------------*/"
+    ]
+  },
+  "Main arguments": {
+    "prefix": "arg",
+    "body": ["int argc, char *argv[]$0"]
+  },
+  "Hex Literal": {
+    "prefix": "hx",
+    "body": ["0x$0"]
+  },
+  "Hex FF": {
+    "prefix": "ff",
+    "body": ["0xFF$0"]
+  },
+  "Bitmask": {
+    "prefix": "bm",
+    "body": ["(1U << ${1})$0"]
+  },
+  "Bitset": {
+    "prefix": "bs",
+    "body": ["${1} |= (1U << ${2});$0"]
+  },
+  "Bitclear": {
+    "prefix": "bc",
+    "body": ["${1} &= ~(1U << ${2});$0"]
+  },
+  "Bittest": {
+    "prefix": "bt",
+    "body": ["((${1} & (1U << ${2})) != 0)$0"]
+  },
+  "X-Macro Definition": {
+    "prefix": "xmd",
+    "body": ["#define ${1} \\", "\tX(${2}) \\", "\tX(${3})$0"]
+  },
+  "X-Macro Usage": {
+    "prefix": "xmu",
+    "body": ["#define X(${1}) ${2}", "${3}", "#undef X$0"]
+  },
+  "Type Cast": {
+    "prefix": "to",
+    "body": ["(${1})${2}$0"]
+  },
+  "Ternary Operator": {
+    "prefix": "ter",
+    "body": ["(${1}) ? (${2}) : (${3})$0"]
+  },
+  "Unpack Opaque Pointer": {
+    "prefix": "op",
+    "description": "Unpack void/opaque pointer to typed pointer",
+    "body": ["${1:Type} *${2:ptr} = (${1} *)${3:p};$0"]
   }
 }
